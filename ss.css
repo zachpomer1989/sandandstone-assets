@@ -1,0 +1,96 @@
+/* Sand + Stone on BoldTrail - shell + integration styles (loaded after af.css) */
+html.ss-loading body{opacity:0!important}
+html.ss-loading.ss-failsafe body{opacity:1!important}
+body.ss-managed .page-wrapper>*:not(.ss-root):not(#footer):not(.modal):not(script),
+body.ss-managed>.main-wrapper,
+body.ss-chrome #header,body.ss-chrome #fixed-header-spacer{display:none!important}
+body.ss-managed,body.ss-chrome{padding-top:0!important;margin-top:0!important}
+body.ss-managed .page-wrapper{padding-top:0!important}
+
+.ss-root{--eu-luxury-serif:"Lato",sans-serif;--eu-serif:"Lato",sans-serif;--eu-sans:"Lato",sans-serif;--eu-luxury-sans:"Lato",sans-serif;
+  font-family:"Lato",sans-serif;font-size:16px;line-height:1.5;color:#080808;text-align:left;background:#fff;position:relative}
+.ss-root *,.ss-root *::before,.ss-root *::after{box-sizing:border-box}
+.ss-root img{max-width:100%}
+.ss-root a{text-decoration:none}
+.ss-root .fa{font-family:FontAwesome!important}
+
+/* header on pages without a hero (search, property, account pages) */
+.ss-root.ss-solid #page-header{position:relative;background:#080808}
+.ss-root.ss-solid{background:transparent}
+.ss-root .ss-eu-logo{display:inline-block;vertical-align:middle}
+.ss-chrome-foot{margin-top:40px}
+
+/* mobile off-canvas + mega menu */
+.ss-root .sp-menu-mobile.ss-open{left:0}
+@media (min-width:768px){.ss-root .sp-menu-mobile.ss-open{left:60%}}
+@media (min-width:1200px){.ss-root .sp-menu-mobile.ss-open{left:70%}}
+.ss-menu-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100005;display:none}
+.ss-menu-backdrop.ss-open{display:block}
+.ss-root .spark-mega-menu:not(.spark-mega-menu--hidden){display:block!important}
+html.ss-noscroll,html.ss-noscroll body{overflow:hidden}
+
+/* animations: hide until revealed */
+.ss-root .animate:not(.animated){opacity:0}
+@media (prefers-reduced-motion:reduce){.ss-root .animate{opacity:1!important;animation:none!important}}
+
+/* map */
+.ss-root .agentfire-svg-map svg{width:100%;height:auto;display:block}
+.ss-root .agentfire-svg-map a{cursor:pointer}
+
+/* search widget */
+.ss-root .aiw-filter.ss-open .aiw-filter__dropdown{display:block}
+.ss-root .aiw-filter{position:relative}
+
+/* listing grids built from BoldTrail search results */
+.ss-root .ss-grid{display:flex;flex-wrap:wrap;margin:0 -12px}
+.ss-root .ss-grid>.ss-cell{width:100%;padding:12px}
+@media (min-width:768px){.ss-root .ss-grid>.ss-cell{width:50%}}
+@media (min-width:1200px){.ss-root .ss-grid>.ss-cell{width:33.333%}}
+.ss-root .ss-empty{padding:30px 0;text-align:center;color:#666}
+.ss-root .ss-spinner{width:36px;height:36px;margin:40px auto;border:3px solid #ddd;border-top-color:#080808;border-radius:50%;animation:ss-spin .8s linear infinite}
+@keyframes ss-spin{to{transform:rotate(360deg)}}
+.ss-root .cbw-slider-listing__cover{background-size:cover;background-position:center}
+
+/* embedded BoldTrail forms */
+.ss-root .ss-form-frame{width:100%;border:0;min-height:520px;display:block;background:transparent}
+html.ss-embed,html.ss-embed body{background:transparent!important;padding:0!important;margin:0!important}
+html.ss-embed .ss-embed-hide{display:none!important}
+
+/* lightbox */
+.ss-lightbox{position:fixed;inset:0;z-index:100100;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+.ss-lightbox img{max-width:92vw;max-height:88vh;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.ss-lightbox button{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:44px;cursor:pointer;padding:20px}
+.ss-lightbox .ss-lb-prev{left:10px}.ss-lightbox .ss-lb-next{right:10px}
+
+/* community helpers */
+.ss-root .ss-leaflet{width:100%;height:100%;min-height:420px}
+.ss-root .ss-yelp-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:20px 0}
+.ss-root .ss-yelp-links a{border:1px solid #080808;padding:10px 22px;text-transform:uppercase;font-weight:700;font-size:13px;letter-spacing:1px;color:#080808}
+.ss-root .ss-yelp-links a:hover{background:#080808;color:#fff}
+.ss-root .ss-cta-center{text-align:center;padding:10px 0 30px}
+
+/* third-party template leftovers (another agent's social profiles) */
+.ss-root a[href*="lisamaysonet"],.ss-root a[href*="lmaysonet"],.ss-root a[href="https://www.instagram.com//"],
+.ss-root a[href*="UCTg9ljFDOnyk3AFCcQMr8xA"]{display:none!important}
+.ss-root .spark-menu>.menu-item-has-children.ss-sub-open>.sub-menu{opacity:1;visibility:visible;margin-top:5px}
+/* lead dialog */
+.ss-dialog{position:fixed;inset:0;z-index:100200;background:rgba(8,8,8,.7);display:flex;align-items:center;justify-content:center;padding:20px}
+.ss-dialog__box{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;padding:36px 30px 20px;position:relative;font-family:"Lato",sans-serif;color:#080808}
+.ss-dialog__x{position:absolute;top:8px;right:12px;border:0;background:none;font-size:32px;line-height:1;cursor:pointer;color:#080808}
+.ss-dialog__t{font-size:28px;font-weight:300;text-transform:uppercase;letter-spacing:1px;margin:0 0 6px}
+.ss-dialog__p{font-size:15px;margin:0 0 14px;color:#444}
+.ss-dialog .ss-form-frame{width:100%;border:0;min-height:520px;display:block}
+.ss-root .lead-form button[type=submit],.ss-root .gform_button{background:#080808!important;color:#fff!important;border:2px solid #080808!important;min-height:48px;text-transform:uppercase;letter-spacing:1px;font-weight:700;cursor:pointer}
+.ss-root .lead-form button[type=submit]:hover,.ss-root .gform_button:hover{background:#fff!important;color:#080808!important}
+.ss-root .lead-form button[type=submit] span{color:inherit!important}
+.ss-root .agb-listing__grid>.ss-grid,.ss-root .agb-listing__grid>.ss-empty{width:100%}
+.ss-root .agw-map__map{height:70vh;min-height:420px;max-height:760px}
+.ss-root .agw-map__badge{z-index:1000}
+.ss-root .agw-map__poi-buttons{z-index:1000}
+.ss-root .agb-yelp .ss-yelp-links a{color:#fff;border-color:#fff}
+.ss-root .agb-yelp .ss-yelp-links a:hover{background:#fff;color:#080808}
+.ss-root.ss-solid .page-header,.ss-root.ss-solid #page-header{position:relative!important;background:#080808!important}
+.ss-root.ss-solid .sp-header{position:relative!important;background:#080808}
+.ss-root .ss-grid .sp-listings__item{max-width:100%!important;flex:0 0 100%!important;width:100%!important;padding:0!important}
+.ss-root .ss-grid .sp-listing{width:100%}
+.ss-root.ss-solid:not(.ss-community),.ss-root.ss-chrome-foot{min-height:0!important;height:auto!important}
