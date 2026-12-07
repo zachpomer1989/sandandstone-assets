@@ -220,11 +220,19 @@
       head.className = 'ss-root ssaf spark-theme body--spark page ss-solid';
       head.innerHTML = t[0];
       wrap.insertBefore(head, wrap.firstChild);
-      var foot = shell('ss-chrome-foot');
-      foot.id = 'ss-root-foot';
-      foot.innerHTML = t[1];
       init(head, {});
-      init(foot, {});
+      var mapPage = /rtype=map/.test(location.search) || document.getElementById('listings-map');
+      if (mapPage) {
+        // full-screen map search: pin the header and let BoldTrail's map fill the rest
+        head.classList.add('ss-fixed');
+        var fit = function () { var m = document.getElementById('listings-map'); if (m) m.style.top = head.offsetHeight + 'px'; };
+        fit(); setTimeout(fit, 1500); window.addEventListener('resize', fit);
+      } else {
+        var foot = shell('ss-chrome-foot');
+        foot.id = 'ss-root-foot';
+        foot.innerHTML = t[1];
+        init(foot, {});
+      }
       done();
     });
   }
@@ -453,7 +461,8 @@
         if (label) notes.unshift(label + ' (from ' + location.pathname + ')');
         openLeadDialog({
           first: v.first_name || (v.full || '').split(' ')[0] || '', last: v.last_name || (v.full || '').split(' ').slice(1).join(' '),
-          email: v.email_address || '', phone: v.phone_number || '', comments: notes.join('\n')
+          email: v.email_address || '', phone: v.phone_number || '',
+          comments: ((v.first_name || v.last_name || v.full) ? 'Name: ' + [v.first_name, v.last_name].filter(Boolean).join(' ') + (v.full || '') + '\n' : '') + notes.join('\n')
         });
       });
     });
@@ -708,7 +717,7 @@
         var L = window.L;
         var m = L.map(mapEl, { scrollWheelZoom: false, zoomControl: false }).setView([c.lat, c.lng], 13);
         L.control.zoom({ position: 'bottomright' }).addTo(m);
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { attribution: '&copy; OpenStreetMap contributors &copy; CARTO', subdomains: 'abcd', maxZoom: 19 }).addTo(m);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors', maxZoom: 19 }).addTo(m);
         L.circle([c.lat, c.lng], { radius: 1300, color: '#080808', weight: 2, fillColor: '#080808', fillOpacity: 0.08 }).addTo(m);
       });
     }

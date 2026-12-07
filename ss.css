@@ -80,9 +80,9 @@ html.ss-embed .ss-embed-hide{display:none!important}
 .ss-dialog__t{font-size:28px;font-weight:300;text-transform:uppercase;letter-spacing:1px;margin:0 0 6px}
 .ss-dialog__p{font-size:15px;margin:0 0 14px;color:#444}
 .ss-dialog .ss-form-frame{width:100%;border:0;min-height:520px;display:block}
-.ss-root .lead-form button[type=submit],.ss-root .gform_button{background:#080808!important;color:#fff!important;border:2px solid #080808!important;min-height:48px;text-transform:uppercase;letter-spacing:1px;font-weight:700;cursor:pointer}
-.ss-root .lead-form button[type=submit]:hover,.ss-root .gform_button:hover{background:#fff!important;color:#080808!important}
-.ss-root .lead-form button[type=submit] span{color:inherit!important}
+.ss-root.ssaf .lead-form .gform_footer button.gform_button[type=submit],.ss-root .lead-form button[type=submit],.ss-root .gform_button{background:#080808!important;color:#fff!important;border:2px solid #080808!important;min-height:48px;text-transform:uppercase;letter-spacing:1px;font-weight:700;cursor:pointer}
+.ss-root.ssaf .lead-form .gform_footer button.gform_button[type=submit]:hover,.ss-root .lead-form button[type=submit]:hover,.ss-root .gform_button:hover{background:#fff!important;color:#080808!important}
+.ss-root.ssaf .lead-form .gform_footer button.gform_button span,.ss-root .lead-form button[type=submit] span{color:inherit!important}
 .ss-root .agb-listing__grid>.ss-grid,.ss-root .agb-listing__grid>.ss-empty{width:100%}
 .ss-root .agw-map__map{height:70vh;min-height:420px;max-height:760px}
 .ss-root .agw-map__badge{z-index:1000}
@@ -94,3 +94,5 @@ html.ss-embed .ss-embed-hide{display:none!important}
 .ss-root .ss-grid .sp-listings__item{max-width:100%!important;flex:0 0 100%!important;width:100%!important;padding:0!important}
 .ss-root .ss-grid .sp-listing{width:100%}
 .ss-root.ss-solid:not(.ss-community),.ss-root.ss-chrome-foot{min-height:0!important;height:auto!important}
+@font-face{font-family:'AgentFire';src:url(fonts/AgentFire.woff) format('woff'),url(fonts/AgentFire.ttf) format('truetype');font-weight:normal;font-style:normal;font-display:block}
+.ss-root.ss-fixed{position:fixed!important;top:0;left:0;right:0;z-index:1000;min-height:0!important}
