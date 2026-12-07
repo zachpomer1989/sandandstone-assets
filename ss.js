@@ -132,7 +132,25 @@
   }
 
   /* ------------------------------------------------------------ main */
+  function guard() {
+    // EU master scripts tag headings with auto-contrast classes/inline colors; keep them off our markup
+    var strip = function (el) {
+      if (!el.classList) return;
+      Array.prototype.slice.call(el.classList).forEach(function (c) { if (/^eu-luxury-auto-contrast/.test(c)) el.classList.remove(c); });
+    };
+    var sweep = function () { $$('.ss-root [class*="eu-luxury-auto-contrast"]').forEach(strip); };
+    new MutationObserver(function (muts) {
+      var restyle = false;
+      muts.forEach(function (m) {
+        if (m.type === 'attributes' && m.target.closest && m.target.closest('.ss-root')) strip(m.target);
+        m.addedNodes && Array.prototype.forEach.call(m.addedNodes, function (n) { if (n.tagName === 'STYLE' || n.tagName === 'LINK') restyle = true; });
+      });
+      if (restyle) setTimeout(isolate, 50);
+    }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+    sweep(); setTimeout(sweep, 1000); setTimeout(sweep, 3000);
+  }
   function start() {
+    guard();
     isolate();
     setTimeout(isolate, 1500); window.addEventListener('load', function () { isolate(); setTimeout(isolate, 2500); });
     var swapped = swapThemeSheets();
