@@ -109,9 +109,13 @@
     }
   }
   var BT_SHEETS = /hero-libraries\.css|kv-custom-colors\.css|kunversion-frontend-custom\.s3\.amazonaws\.com\/.*\.css/;
+  var preSheets = null;
   function isolate() {
+    if (!preSheets) { preSheets = []; Array.prototype.forEach.call(document.styleSheets, function (ss) { if (ss.ownerNode) preSheets.push(ss.ownerNode); }); }
     Array.prototype.forEach.call(document.styleSheets, function (ss) {
       var node = ss.ownerNode, href = ss.href || '';
+      // sheets added after start are third-party widgets (Elfsight, Termly...) unless they are EU theme code
+      if (node && preSheets.indexOf(node) < 0 && !/eu-luxury|--eu-/.test(node.textContent || '')) return;
       if (!node || node.__ssDone || href.indexOf(CDN) === 0 || /fonts\.googleapis|leaflet|font-awesome/.test(href)) return;
       if (node.closest && node.closest('.ss-root')) return;
       var rules; try { rules = ss.cssRules; } catch (e) { return; }
@@ -136,9 +140,14 @@
     // EU master scripts tag headings with auto-contrast classes/inline colors; keep them off our markup
     var strip = function (el) {
       if (!el.classList) return;
+      if (el.style && (el.style.getPropertyPriority('color') === 'important' || el.style.getPropertyPriority('font-family') === 'important') && /eu-luxury/.test(el.getAttribute('style') || '')) {
+        el.style.removeProperty('font-family'); el.style.removeProperty('color');
+      } else if (el.style && el.style.getPropertyPriority('font-family') === 'important' && el.style.getPropertyPriority('color') === 'important') {
+        el.style.removeProperty('font-family'); el.style.removeProperty('color');
+      }
       Array.prototype.slice.call(el.classList).forEach(function (c) { if (/^eu-luxury-auto-contrast/.test(c)) el.classList.remove(c); });
     };
-    var sweep = function () { $$('.ss-root [class*="eu-luxury-auto-contrast"]').forEach(strip); };
+    var sweep = function () { $$('.ss-root [class*="eu-luxury-auto-contrast"], .ss-root [style*="!important"]').forEach(strip); };
     new MutationObserver(function (muts) {
       var restyle = false;
       muts.forEach(function (m) {
@@ -146,7 +155,7 @@
         m.addedNodes && Array.prototype.forEach.call(m.addedNodes, function (n) { if (n.tagName === 'STYLE' || n.tagName === 'LINK') restyle = true; });
       });
       if (restyle) setTimeout(isolate, 50);
-    }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+    }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style'] });
     sweep(); setTimeout(sweep, 1000); setTimeout(sweep, 3000);
   }
   function start() {
