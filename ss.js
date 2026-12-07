@@ -74,9 +74,69 @@
   loadCSS(CDN + '/ss.css');
   if (!document.querySelector('link[href*="font-awesome"],link[href*="fontawesome"]')) loadCSS('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css');
 
+
+  /* ------------------------------------------------------------ isolate BoldTrail theme CSS
+     Theme rules are kept for BoldTrail's own markup (footer, modals, search pages) but are
+     stopped from reaching inside .ss-root. Readable sheets are rewritten in place; the
+     cross-origin theme sheets are swapped for a pre-scoped copy (bt-scoped.css). */
+  var NOT = ':not(.ss-root,.ss-root *)';
+  var PSEUDO = /(::?(before|after|placeholder|selection|first-line|first-letter|marker|-webkit-[a-z-]+|-moz-[a-z-]+|-ms-[a-z-]+))+\s*$/i;
+  function splitSel(sel) {
+    var parts = [], depth = 0, cur = '';
+    for (var i = 0; i < sel.length; i++) {
+      var ch = sel[i];
+      if (ch === '(' || ch === '[') depth++;
+      else if (ch === ')' || ch === ']') depth--;
+      if (ch === ',' && !depth) { parts.push(cur); cur = ''; } else cur += ch;
+    }
+    parts.push(cur);
+    return parts.map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+  function scopePart(p) {
+    if (/^(html|body|:root)$/i.test(p) || p.indexOf('.ss-root') > -1) return p;
+    var m = p.match(PSEUDO);
+    return m ? p.slice(0, m.index) + NOT + p.slice(m.index) : p + NOT;
+  }
+  function scopeRules(rules) {
+    for (var i = 0; i < rules.length; i++) {
+      var r = rules[i];
+      if (r.selectorText) {
+        if (r.selectorText.indexOf(NOT) > -1) continue;
+        try { r.selectorText = splitSel(r.selectorText).map(scopePart).join(','); } catch (e) {}
+      } else if (r.cssRules && (r.media || r.conditionText !== undefined)) {
+        scopeRules(r.cssRules);
+      }
+    }
+  }
+  var BT_SHEETS = /hero-libraries\.css|kv-custom-colors\.css|kunversion-frontend-custom\.s3\.amazonaws\.com\/.*\.css/;
+  function isolate() {
+    Array.prototype.forEach.call(document.styleSheets, function (ss) {
+      var node = ss.ownerNode, href = ss.href || '';
+      if (!node || node.__ssDone || href.indexOf(CDN) === 0 || /fonts\.googleapis|leaflet|font-awesome/.test(href)) return;
+      if (node.closest && node.closest('.ss-root')) return;
+      var rules; try { rules = ss.cssRules; } catch (e) { return; }
+      node.__ssDone = true;
+      scopeRules(rules);
+    });
+  }
+  function swapThemeSheets() {
+    var links = $$('link[rel="stylesheet"]').filter(function (l) { return BT_SHEETS.test(l.href); });
+    if (!links.length) return Promise.resolve();
+    return new Promise(function (res) {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet'; l.href = CDN + '/bt-scoped.css';
+      l.onload = function () { links.forEach(function (x) { x.disabled = true; x.media = 'not all'; }); res(); };
+      l.onerror = res;
+      links[0].parentNode.insertBefore(l, links[0]);
+    });
+  }
+
   /* ------------------------------------------------------------ main */
   function start() {
-    resolvePage().then(function (pg) {
+    isolate();
+    setTimeout(isolate, 1500); window.addEventListener('load', function () { isolate(); setTimeout(isolate, 2500); });
+    var swapped = swapThemeSheets();
+    Promise.all([resolvePage(), swapped]).then(function (r) { return r[0]; }).then(function (pg) {
       if (!pg) return chromeOnly();
       return render(pg);
     }).catch(function (e) { console.error('[ss]', e); done(); });
