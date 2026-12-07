@@ -255,6 +255,8 @@
   }
 
   function menus(root) {
+    // the root clips overflow; focus moving into the off-canvas menus must never scroll it sideways
+    root.addEventListener('scroll', function () { if (root.scrollLeft || root.scrollTop) { root.scrollLeft = 0; root.scrollTop = 0; } });
     var mobile = $('.sp-menu-mobile', root);
     var backdrop = document.createElement('div');
     backdrop.className = 'ss-menu-backdrop';
