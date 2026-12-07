@@ -97,3 +97,5 @@ html.ss-embed .ss-embed-hide{display:none!important}
 @font-face{font-family:'AgentFire';src:url(fonts/AgentFire.woff) format('woff'),url(fonts/AgentFire.ttf) format('truetype');font-weight:normal;font-style:normal;font-display:block}
 .ss-root.ss-fixed{position:fixed!important;top:0;left:0;right:0;z-index:1000;min-height:0!important}
 .ss-root{overflow:clip!important}
+.ss-root.ss-solid,.ss-root.ss-fixed,.ss-root.ss-chrome-foot{overflow:visible!important}
+body.ss-chrome .page-wrapper,body.ss-chrome .modal,body.ss-managed .modal{font-family:"Lato",sans-serif}

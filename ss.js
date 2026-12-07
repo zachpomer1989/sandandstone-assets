@@ -79,7 +79,7 @@
      Theme rules are kept for BoldTrail's own markup (footer, modals, search pages) but are
      stopped from reaching inside .ss-root. Readable sheets are rewritten in place; the
      cross-origin theme sheets are swapped for a pre-scoped copy (bt-scoped.css). */
-  var NOT = ':not(.ss-root,.ss-root *)';
+  var NOT = ':not(:where(.ss-root,.ss-root *))';
   var PSEUDO = /(::?(before|after|placeholder|selection|first-line|first-letter|marker|-webkit-[a-z-]+|-moz-[a-z-]+|-ms-[a-z-]+))+\s*$/i;
   function splitSel(sel) {
     var parts = [], depth = 0, cur = '';
@@ -158,7 +158,13 @@
     }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style'] });
     sweep(); setTimeout(sweep, 1000); setTimeout(sweep, 3000);
   }
+  function fonts() {
+    // BoldTrail/EU theme fonts (Cormorant Garamond, Jost) -> the Sand + Stone typeface everywhere
+    var st = document.documentElement.style, f = '"Lato", sans-serif';
+    ['--eu-luxury-serif', '--eu-luxury-sans', '--eu-serif', '--eu-sans', '--text-font', '--heading-font'].forEach(function (v) { st.setProperty(v, f, 'important'); });
+  }
   function start() {
+    fonts();
     guard();
     isolate();
     setTimeout(isolate, 1500); window.addEventListener('load', function () { isolate(); setTimeout(isolate, 2500); });
